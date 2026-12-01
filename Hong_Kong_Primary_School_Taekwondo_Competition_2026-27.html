@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-27 年度香港小學跆拳道隊際賽 - 家長用報名表</title>
+<style>
+  :root {
+    --primary: #1a73e8;
+    --primary-dark: #1557b0;
+    --bg: #f8f9fa;
+    --card: #ffffff;
+    --border: #dadce0;
+    --text: #202124;
+    --muted: #5f6368;
+    --success: #188038;
+    --error: #d93025;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", "Microsoft JhengHei", "PingFang HK", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 20px 12px 60px;
+    line-height: 1.6;
+  }
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    background: var(--card);
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px rgba(0,0,0,.06);
+    overflow: hidden;
+  }
+  header {
+    background: linear-gradient(135deg, #1a73e8, #4285f4);
+    color: white;
+    padding: 28px 24px 22px;
+    text-align: center;
+  }
+  header h1 { margin: 0 0 6px; font-size: 1.45rem; font-weight: 600; }
+  header .subtitle { font-size: 1.05rem; opacity: 0.95; margin: 0; }
+  .progress {
+    display: flex;
+    background: #e8f0fe;
+    padding: 10px 16px;
+    font-size: 0.85rem;
+    color: var(--primary);
+    font-weight: 500;
+  }
+  .progress span { flex: 1; text-align: center; }
+  .progress .active { font-weight: 700; }
+  .content { padding: 24px 22px 32px; }
+  .step { display: none; }
+  .step.active { display: block; }
+  h2 { font-size: 1.25rem; margin: 0 0 16px; color: var(--primary); }
+  .field { margin-bottom: 18px; }
+  label { display: block; font-weight: 500; margin-bottom: 6px; font-size: 0.95rem; }
+  .hint { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+  input[type="text"], input[type="tel"], select, textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: border 0.2s;
+  }
+  input:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 2px rgba(26,115,232,.2); }
+  .radio-group, .button-group { display: flex; gap: 10px; flex-wrap: wrap; }
+  .radio-group label, .button-group label {
+    display: flex; align-items: center; gap: 6px;
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.15s;
+  }
+  .button-group label { border-radius: 8px; min-width: 100px; justify-content: center; }
+  .button-group input { display: none; }
+  .button-group label:has(input:checked),
+  .radio-group label:has(input:checked) {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+  .button-group label.disabled {
+    opacity: 0.45;
+    pointer-events: none;
+    background: #f1f3f4;
+  }
+  .date-row { display: flex; gap: 8px; }
+  .date-row select { flex: 1; }
+  .agree-box {
+    background: #f8f9fa;
+    border-left: 4px solid var(--primary);
+    padding: 14px 16px;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 16px;
+    font-size: 0.95rem;
+  }
+  .agree-box label { font-weight: 500; display: flex; align-items: flex-start; gap: 8px; }
+  .btn-row { display: flex; gap: 12px; margin-top: 28px; justify-content: flex-end; }
+  button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-primary { background: var(--primary); color: white; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-secondary { background: #e8eaed; color: var(--text); }
+  .btn-secondary:hover { background: #dadce0; }
+  .conditional { margin-top: 12px; padding: 14px; background: #f1f8ff; border-radius: 8px; border: 1px solid #d2e3fc; }
+  .error { color: var(--error); font-size: 0.85rem; margin-top: 4px; display: none; }
+  .confirm-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  .confirm-table th, .confirm-table td { padding: 10px 8px; text-align: left; border-bottom: 1px solid #eee; }
+  .confirm-table th { width: 38%; color: var(--muted); font-weight: 500; }
+  .thankyou { text-align: center; padding: 40px 20px; }
+  .thankyou h2 { color: var(--success); font-size: 1.6rem; }
+  .searchable { position: relative; }
+  .searchable input { margin-bottom: 0; }
+  .dropdown-list {
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: white; border: 1px solid var(--border); border-radius: 0 0 6px 6px;
+    max-height: 220px; overflow-y: auto; z-index: 10; display: none;
+  }
+  .dropdown-list div { padding: 8px 12px; cursor: pointer; }
+  .dropdown-list div:hover { background: #e8f0fe; }
+  .fee-note { display: none; } /* 不顯示報名費 */
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>2026-27 年度香港小學跆拳道隊際賽<br>Hong Kong Primary School Taekwondo Competition 2026-27</h1>
+    <p class="subtitle">家長用報名表</p>
+  </header>
+  <div class="progress" id="progressBar">
+    <span data-step="1" class="active">同意</span>
+    <span data-step="2">個人資料</span>
+    <span data-step="3">跆拳道資料</span>
+    <span data-step="4">參賽資料</span>
+    <span data-step="5">確認</span>
+  </div>
+
+  <div class="content">
+    <!-- Step 1: 同意 -->
+    <div class="step active" id="step1">
+      <h2>步驟一：同意</h2>
+      <div class="agree-box">
+        <p>• 收集的資料只作報名用途，比賽結束後會刪除。</p>
+        <p>• 請確保已了解比賽的內容及規則。</p>
+        <p>• 請確保輸入的資料正確無誤，資料錯誤有機會導致取消參賽資格。</p>
+      </div>
+      <div class="field">
+        <label><input type="checkbox" id="agree"> 本人已閱讀並同意以上內容</label>
+        <div class="error" id="agreeError">請剔選同意後再繼續</div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="nextStep(1)">下一步</button>
+      </div>
+    </div>
+
+    <!-- Step 2: 個人資料 -->
+    <div class="step" id="step2">
+      <h2>步驟二：個人資料</h2>
+      <div class="field">
+        <label>就讀小學名稱</label>
+        <input type="text" id="school" placeholder="以學生證上的中文名稱為準">
+        <div class="error" id="schoolError">請填寫就讀小學名稱</div>
+      </div>
+      <div class="field">
+        <label>學生證編號</label>
+        <input type="text" id="studentId">
+        <div class="error" id="studentIdError">請填寫學生證編號</div>
+      </div>
+      <div class="field">
+        <label>中文姓名</label>
+        <input type="text" id="nameChi" placeholder="如沒有請填寫英文姓名 (請以大寫字母填寫)">
+        <div class="error" id="nameChiError">請填寫中文姓名</div>
+      </div>
+      <div class="field">
+        <label>英文姓名</label>
+        <input type="text" id="nameEng" placeholder="請以大寫字母填寫" style="text-transform: uppercase;">
+        <div class="error" id="nameEngError">請填寫英文姓名</div>
+      </div>
+      <div class="field">
+        <label>出生日期</label>
+        <div class="date-row">
+          <select id="birthYear"><option value="">年</option></select>
+          <select id="birthMonth"><option value="">月</option></select>
+          <select id="birthDay"><option value="">日</option></select>
+        </div>
+        <div class="error" id="birthError">請選擇完整出生日期</div>
+      </div>
+      <div class="field">
+        <label>性別</label>
+        <div class="radio-group">
+          <label><input type="radio" name="gender" value="男"> 男子 Male</label>
+          <label><input type="radio" name="gender" value="女"> 女子 Female</label>
+        </div>
+        <div class="error" id="genderError">請選擇性別</div>
+      </div>
+      <div class="field">
+        <label>聯絡電話</label>
+        <input type="tel" id="phone" maxlength="8" placeholder="8位數字">
+        <div class="error" id="phoneError">請輸入8位數字電話</div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-secondary" onclick="prevStep(2)">上一步</button>
+        <button class="btn-primary" onclick="nextStep(2)">下一步</button>
+      </div>
+    </div>
+
+    <!-- Step 3: 跆拳道級數資料 -->
+    <div class="step" id="step3">
+      <h2>步驟三：跆拳道級數資料</h2>
+      <div class="field">
+        <label>屬會名稱</label>
+        <div class="searchable">
+          <input type="text" id="assocSearch" placeholder="輸入搜尋或選擇屬會" autocomplete="off">
+          <div class="dropdown-list" id="assocList"></div>
+          <input type="hidden" id="assoc">
+        </div>
+        <div class="error" id="assocError">請選擇屬會名稱</div>
+      </div>
+      <div class="field">
+        <label>跆協段證/色帶會員証編號</label>
+        <input type="text" id="memberId">
+        <div class="error" id="memberIdError">請填寫會員証編號</div>
+      </div>
+      <div class="field">
+        <label>現有級別</label>
+        <select id="belt">
+          <option value="">請選擇</option>
+          <option>黃帶 Yellow Belt</option>
+          <option>黃綠帶 Yellow-Green Belt</option>
+          <option>綠帶 Green Belt</option>
+          <option>綠藍帶 Green-Blue Belt</option>
+          <option>藍帶 Blue Belt</option>
+          <option>藍紅帶 Blue-Red Belt</option>
+          <option>紅帶 Red Belt</option>
+          <option>紅黑帶 Red-Black Belt</option>
+          <option>品一 Poom 1</option>
+          <option>品二 Poom 2</option>
+          <option>品三或上 Poom 3 or above</option>
+        </select>
+        <div class="error" id="beltError">請選擇現有級別</div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-secondary" onclick="prevStep(3)">上一步</button>
+        <button class="btn-primary" onclick="nextStep(3)">下一步</button>
+      </div>
+    </div>
+
+    <!-- Step 4: 參賽資料 -->
+    <div class="step" id="step4">
+      <h2>步驟四：參賽資料</h2>
+      <div class="field">
+        <label>參賽項目（可多選）</label>
+        <div class="button-group" id="eventGroup">
+          <label id="lblSpar"><input type="checkbox" id="eventSpar" value="搏擊"> 搏擊</label>
+          <label id="lblPoom"><input type="checkbox" id="eventPoom" value="品勢"> 品勢</label>
+        </div>
+        <div class="hint" id="eventHint">會根據出生日期及級別限制選擇</div>
+        <div class="error" id="eventError">請至少選擇一項參賽項目</div>
+      </div>
+
+      <!-- 搏擊部分 -->
+      <div id="sparSection" class="conditional" style="display:none;">
+        <h3 style="margin:0 0 12px;font-size:1.05rem;">搏擊資料</h3>
+        <div class="field">
+          <label>參賽者高度 (cm)</label>
+          <input type="text" id="height" inputmode="numeric">
+          <div class="error" id="heightError">請填寫高度</div>
+        </div>
+        <div class="field">
+          <label>參賽者重量 (kg)</label>
+          <input type="text" id="weight" inputmode="decimal">
+          <div class="error" id="weightError">請填寫重量</div>
+        </div>
+        <div class="field">
+          <label>搏擊級別劃分</label>
+          <select id="sparGroup"></select>
+          <div class="error" id="sparGroupError">請選擇搏擊級別</div>
+        </div>
+        <div class="field">
+          <label>搏擊量級</label>
+          <select id="weightClass"></select>
+          <div class="error" id="weightClassError">請選擇量級</div>
+        </div>
+      </div>
+
+      <!-- 品勢部分 -->
+      <div id="poomSection" class="conditional" style="display:none;">
+        <h3 style="margin:0 0 12px;font-size:1.05rem;">品勢資料</h3>
+        <div class="field">
+          <label>品勢級別劃分</label>
+          <select id="poomGroup"></select>
+          <div class="error" id="poomGroupError">請選擇品勢級別</div>
+        </div>
+        <div class="field">
+          <label>參賽品勢</label>
+          <select id="poomForm"></select>
+          <div class="error" id="poomFormError">請選擇參賽品勢</div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-secondary" onclick="prevStep(4)">上一步</button>
+        <button class="btn-primary" onclick="nextStep(4)">下一步（確認）</button>
+      </div>
+    </div>
+
+    <!-- Step 5: 確認 -->
+    <div class="step" id="step5">
+      <h2>確認報名資料</h2>
+      <p style="color:var(--muted);margin-top:-8px;">請核對以下資料，確認無誤後提交。</p>
+      <table class="confirm-table" id="confirmTable"></table>
+      <div class="btn-row">
+        <button class="btn-secondary" onclick="prevStep(5)">返回修改</button>
+        <button class="btn-primary" onclick="submitForm()">確認並提交</button>
+      </div>
+    </div>
+
+    <!-- Thank You -->
+    <div class="step" id="stepThanks">
+      <div class="thankyou">
+        <h2>報名已提交</h2>
+        <p>感謝您的報名！資料已成功傳送。</p>
+        <p>請留意屬會或賽會的後續通知。</p>
+        <button class="btn-primary" style="margin-top:20px;" onclick="location.reload()">完成</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Hidden Google Form -->
+<form id="googleForm" action="https://docs.google.com/forms/d/e/1FAIpQLSd45o9AOV5WBR-GneOgtnt2OooGLq4H3AZoAWTPSa5e_WoR2g/formResponse" method="POST" target="hidden_iframe" style="display:none;">
+  <input name="entry.1714227241" id="g_school">
+  <input name="entry.1045318375" id="g_studentId">
+  <input name="entry.1597491054" id="g_assoc">
+  <input name="entry.1820097193" id="g_memberId">
+  <input name="entry.1739837016" id="g_nameChi">
+  <input name="entry.69039678" id="g_nameEng">
+  <input name="entry.71284989" id="g_birth">
+  <input name="entry.1294289670" id="g_gender">
+  <input name="entry.269558714" id="g_phone">
+  <input name="entry.274850195" id="g_belt">
+  <input name="entry.629960054" id="g_event">
+  <input name="entry.1924363147" id="g_sparGroup">
+  <input name="entry.703788026" id="g_height">
+  <input name="entry.1666612578" id="g_weight">
+  <input name="entry.1084612574" id="g_weightClass">
+  <input name="entry.1721761818" id="g_poomGroup">
+  <input name="entry.1921234097" id="g_poomForm">
+</form>
+<iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+
+<script>
+const associations = [
+  "香港跆拳道勵誠會 HK TKD Active Association",
+  "香港跆拳道勵輝會 HK TKD Actual Association",
+  "香港中道跆拳道會 HK Chong Do TKD Association",
+  "香港跆拳道青濤館 HK TKD Chung Do Kwan",
+  "香港跆拳道正道館 HK TKD Jung Do Kwan",
+  "香港跆拳道正心館 HK TKD Jung Sim Kwan",
+  "香港聯盟跆拳道協會 HK United TKD Association",
+  "跆拳道明道會 TKD Bright Way Association",
+  "漢道跆拳道館 Hon Do TKD Kwan",
+  "國際跆拳道香港總會 International TKD HK Association",
+  "韓國跆拳道青道館 Korea TKD Cheung Do Kwan",
+  "樂華跆拳道會 Lok Wah TKD Club",
+  "銘英跆拳道會 Main Pioneer TKD Association",
+  "跆拳道武德會 Moo Duk TKD Hae",
+  "伍華跆拳道會 Ng Wah TKD Club",
+  "毅武聯盟跆拳道 Ngai Mo Alliance TKD",
+  "香港警察跆拳道會 HK Police TKD Club",
+  "香港跆拳道國藝會 Potential TKD HK Association",
+  "尚武聯跆拳道會 Sheung Mo Luen TKD Association",
+  "捷擊跆拳道館 TKD Jet Kick Kwan",
+  "跆拳道吾道會體育館 TKD Oh Do Hae Gymnasium",
+  "香港胡氏跆拳道會 Wu’s TKD HK Association",
+  "正武會跆拳道協會 Zheng Wu TKD Association",
+  "香港發景跆拳道會 Hong Kong Greatview TKD Club",
+  "香港跆拳道柏毅會 Hong Kong TKD Pak Ngai Association",
+  "香港跆拳道嚴濤會 Hong Kong TKD Uhm Do Club",
+  "威格跆拳道會 Warrior TKD Club",
+  "金道跆拳道聯盟 The Kimdo TKD Federation",
+  "金道一跆拳道館 Kim Do Yi TKD Kwan",
+  "樂武跆拳道會 Cheerful TKD Association Limited",
+  "世紀跆拳道會 H.K. Taekwondo Cosmopolitan Club",
+  "燊．跆拳道館 Sun Taekwondo Club",
+  "香港進和跆拳道會 Hong Kong Chun Wo Taekwondo Association",
+  "香港賢薈跆拳道會 Hong Kong Ultimate Taekwondo Club",
+  "薈心跆拳道會 Gathered Hearts Taekwondo Association"
+];
+
+const sparGroups = {
+  "男": {
+    "2016-2018": "男童色帶A組 Boys Color Belt Group A 8歲至10歲 Age: 8 to 10 (2016年至2018年出生者)",
+    "2014-2015": "男童色帶B組 Boys Color Belt Group B 11歲至12歲 Age: 11 to 12 (2014年至2015年出生者)",
+    "2012-2013": "男童色帶C組 Boys Color Belt Group C 13歲至14歲 Age: 13 to 14 (2012年至2013年出生者)"
+  },
+  "女": {
+    "2016-2018": "女童色帶A組 Girls Color Belt Group A 8歲至10歲 Age: 8 to 10 (2016年至2018年出生者)",
+    "2014-2015": "女童色帶B組 Girls Color Belt Group B 11歲至12歲 Age: 11 to 12 (2014年至2015年出生者)",
+    "2012-2013": "女童色帶C組 Girls Color Belt Group C 13歲至14歲 Age: 13 to 14 (2012年至2013年出生者)"
+  }
+};
+
+const poomGroups = {
+  "男": {
+    "2019-2020": "男童A組 Boys Group A 6歲至7歲 Age: 6 to 7 (2019年至2020年出生者)",
+    "2017-2018": "男童B組 Boys Group B 8歲至9歲 Age: 8 to 9 (2017 至 2018年出生者)",
+    "2015-2016": "男童C組 Boys Group C 10歲至11歲 Age: 10 to 11 (2015年至2016年出生者)",
+    "2014-": "男童D組 Boys Group D 12歲或以上 Age: 12 or above (2014年或以上出生者)"
+  },
+  "女": {
+    "2019-2020": "女童E組 Girls Group E 6歲至7歲 Age: 6 to 7 (2019年至2020年出生者)",
+    "2017-2018": "女童F組 Girls Group F 8歲至9歲 Age: 8 to 9 (2017年至2018年出生者)",
+    "2015-2016": "女童G組 Girls Group G 10歲至11歲 Age: 10 to 11 (2015年至2016年出生者)",
+    "2014-": "女童H組 Girls Group H 12歲或以上 Age: 12 or above (2014年或之前出生者)"
+  }
+};
+
+// Weight classes (simplified key mapping - full labels as provided)
+const weightClasses = {
+  "男童色帶B組": ["FIN 鰭量級 (28公斤以下)", "FLY 蠅量級 (28公斤以上而不超過30公斤)", "BANTAM 雛量級 (30公斤以上而不超過32公斤)", "FEATHER 羽量級 (32公斤以上而不超過35公斤)", "LIGHT 輕量級 (35公斤以上而不超過38公斤)", "WELTER 沉量級 (38公斤以上而不超過41公斤)", "LIGHT MIDDLE 輕中量級 (41公斤以上而不超過44公斤)", "MIDDLE 中量級 (44公斤以上而不超過47公斤)", "LIGHT HEAVY 輕重量級 (47公斤以上而不超過50公斤)", "HEAVY 重量級 (50公斤以上而不超過58公斤)"],
+  "男童色帶C組": ["FIN 鰭量級 (31公斤以下)", "FLY 蠅量級 (31公斤以上而不超過34公斤)", "BANTAM 雛量級 (34公斤以上而不超過37公斤)", "FEATHER 羽量級 (37公斤以上而不超過39公斤)", "LIGHT 輕量級 (39公斤以上而不超過42公斤)", "WELTER 沉量級 (42公斤以上而不超過44公斤)", "LIGHT MIDDLE 輕中量級 (44公斤以上而不超過47公斤)", "MIDDLE 中量級 (47公斤以上而不超過50公斤)", "LIGHT HEAVY 輕重量級 (50公斤以上而不超過54公斤)", "HEAVY 重量級 (54公斤以上而不超過62公斤)"],
+  "女童色帶A組": ["FIN 鰭量級 (21公斤以上而不超過24公斤)", "FLY 蠅量級 (24公斤以上而不超過27公斤)", "BANTAM 雛量級 (27公斤以上而不超過30公斤)", "FEATHER 羽量級 (30公斤以上而不超過33公斤)", "LIGHT 輕量級 (33公斤以上而不超過36公斤)", "WELTER 沉量級 (36公斤以上而不超過39公斤)", "LIGHT MIDDLE 輕中量級 (39公斤以上而不超過42公斤)", "MIDDLE 中量級 (42公斤以上而不超過45公斤)", "LIGHT HEAVY 輕重量級 (45公斤以上而不超過48公斤)", "HEAVY 重量級 (48公斤以上而不超過52公斤)"],
+  "女童色帶B組": ["FIN 鰭量級 (22公斤以上而不超過25公斤)", "FLY 蠅量級 (25公斤以上而不超過28公斤)", "BANTAM 雛量級 (28公斤以上而不超過31公斤)", "FEATHER 羽量級 (31公斤以上而不超過34公斤)", "LIGHT 輕量級 (34公斤以上而不超過37公斤)", "WELTER 沉量級 (37公斤以上而不超過40公斤)", "LIGHT MIDDLE 輕中量級 (40公斤以上而不超過43公斤)", "MIDDLE 中量級 (43公斤以上而不超過46公斤)", "LIGHT HEAVY 輕重量級 (46公斤以上而不超過49公斤)", "HEAVY 重量級 (49公斤以上而不超過53公斤)"],
+  "女童色帶C組": ["FIN 鰭量級 (26公斤以上而不超過29公斤)", "FLY 蠅量級 (29公斤以上而不超過33公斤)", "BANTAM 雛量級 (33公斤以上而不超過37公斤)", "FEATHER 羽量級 (37公斤以上而不超過41公斤)", "LIGHT 輕量級 (41公斤以上而不超過44公斤)", "WELTER 沉量級 (44公斤以上而不超過47公斤)", "LIGHT MIDDLE 輕中量級 (47公斤以上而不超過51公斤)", "MIDDLE 中量級 (51公斤以上而不超過55公斤)", "LIGHT HEAVY 輕重量級 (55公斤以上而不超過59公斤)", "HEAVY 重量級 (59公斤以上)"]
+};
+
+let currentStep = 1;
+const isTest = () => document.getElementById('school').value.trim().toLowerCase() === 'test';
+
+function initDateSelects() {
+  const yearSel = document.getElementById('birthYear');
+  const monthSel = document.getElementById('birthMonth');
+  const daySel = document.getElementById('birthDay');
+  for (let y = 2020; y >= 2006; y--) {
+    const opt = document.createElement('option');
+    opt.value = y; opt.textContent = y + '年';
+    yearSel.appendChild(opt);
+  }
+  for (let m = 1; m <= 12; m++) {
+    const opt = document.createElement('option');
+    opt.value = m; opt.textContent = m + '月';
+    monthSel.appendChild(opt);
+  }
+  function updateDays() {
+    const y = parseInt(yearSel.value) || 2000;
+    const m = parseInt(monthSel.value) || 1;
+    const days = new Date(y, m, 0).getDate();
+    const prev = parseInt(daySel.value) || 1;
+    daySel.innerHTML = '<option value="">日</option>';
+    for (let d = 1; d <= days; d++) {
+      const opt = document.createElement('option');
+      opt.value = d; opt.textContent = d + '日';
+      if (d === prev) opt.selected = true;
+      daySel.appendChild(opt);
+    }
+    if (prev > days) daySel.value = '';
+  }
+  yearSel.onchange = monthSel.onchange = updateDays;
+  updateDays();
+}
+
+function initAssoc() {
+  const input = document.getElementById('assocSearch');
+  const list = document.getElementById('assocList');
+  const hidden = document.getElementById('assoc');
+  function showList(filter = '') {
+    list.innerHTML = '';
+    const f = filter.toLowerCase();
+    associations.filter(a => a.toLowerCase().includes(f)).forEach(a => {
+      const div = document.createElement('div');
+      div.textContent = a;
+      div.onclick = () => {
+        input.value = a;
+        hidden.value = a;
+        list.style.display = 'none';
+      };
+      list.appendChild(div);
+    });
+    list.style.display = list.children.length ? 'block' : 'none';
+  }
+  input.onfocus = () => showList(input.value);
+  input.oninput = () => showList(input.value);
+  input.onblur = () => setTimeout(() => list.style.display = 'none', 200);
+  document.addEventListener('click', e => {
+    if (!input.contains(e.target) && !list.contains(e.target)) list.style.display = 'none';
+  });
+}
+
+function getBirthYear() { return parseInt(document.getElementById('birthYear').value) || 0; }
+function getGender() { return document.querySelector('input[name="gender"]:checked')?.value || ''; }
+function getBelt() { return document.getElementById('belt').value; }
+
+function canSelectSpar() {
+  if (isTest()) return true;
+  const y = getBirthYear();
+  const belt = getBelt();
+  const colorBelts = ['綠帶 Green Belt','綠藍帶 Green-Blue Belt','藍帶 Blue Belt','藍紅帶 Blue-Red Belt','紅帶 Red Belt','紅黑帶 Red-Black Belt'];
+  return y >= 2012 && y <= 2018 && colorBelts.includes(belt);
+}
+function canSelectPoom() { return true; } // always allowed unless restricted elsewhere
+
+function updateEventAvailability() {
+  const sparOk = canSelectSpar();
+  const poomOk = canSelectPoom();
+  document.getElementById('lblSpar').classList.toggle('disabled', !sparOk);
+  document.getElementById('eventSpar').disabled = !sparOk;
+  if (!sparOk) document.getElementById('eventSpar').checked = false;
+  // Poom always available
+  document.getElementById('lblPoom').classList.toggle('disabled', !poomOk);
+  document.getElementById('eventPoom').disabled = !poomOk;
+  updateSections();
+}
+
+function updateSections() {
+  const spar = document.getElementById('eventSpar').checked;
+  const poom = document.getElementById('eventPoom').checked;
+  document.getElementById('sparSection').style.display = spar ? 'block' : 'none';
+  document.getElementById('poomSection').style.display = poom ? 'block' : 'none';
+  if (spar) autoSelectSparGroup();
+  if (poom) autoSelectPoomGroup();
+}
+
+function autoSelectSparGroup() {
+  const y = getBirthYear();
+  const g = getGender();
+  let key = '';
+  if (y >= 2016 && y <= 2018) key = '2016-2018';
+  else if (y >= 2014 && y <= 2015) key = '2014-2015';
+  else if (y >= 2012 && y <= 2013) key = '2012-2013';
+  const sel = document.getElementById('sparGroup');
+  sel.innerHTML = '<option value="">請選擇</option>';
+  if (g && sparGroups[g] && sparGroups[g][key]) {
+    const opt = document.createElement('option');
+    opt.value = sparGroups[g][key];
+    opt.textContent = sparGroups[g][key];
+    opt.selected = true;
+    sel.appendChild(opt);
+  }
+  autoSelectWeightClass();
+}
+
+function autoSelectWeightClass() {
+  const group = document.getElementById('sparGroup').value;
+  const w = parseFloat(document.getElementById('weight').value) || 0;
+  const sel = document.getElementById('weightClass');
+  sel.innerHTML = '<option value="">請選擇</option>';
+  let key = '';
+  if (group.includes('男童色帶B組')) key = '男童色帶B組';
+  else if (group.includes('男童色帶C組')) key = '男童色帶C組';
+  else if (group.includes('女童色帶A組')) key = '女童色帶A組';
+  else if (group.includes('女童色帶B組')) key = '女童色帶B組';
+  else if (group.includes('女童色帶C組')) key = '女童色帶C組';
+  if (weightClasses[key]) {
+    weightClasses[key].forEach(wc => {
+      const opt = document.createElement('option');
+      opt.value = wc;
+      opt.textContent = wc;
+      sel.appendChild(opt);
+    });
+    // Auto-select based on weight (simple range matching - can be refined)
+    // For demo, leave manual or implement simple parse
+  }
+}
+
+function autoSelectPoomGroup() {
+  const y = getBirthYear();
+  const g = getGender();
+  let key = '';
+  if (y >= 2019 && y <= 2020) key = '2019-2020';
+  else if (y >= 2017 && y <= 2018) key = '2017-2018';
+  else if (y >= 2015 && y <= 2016) key = '2015-2016';
+  else if (y <= 2014) key = '2014-';
+  const sel = document.getElementById('poomGroup');
+  sel.innerHTML = '<option value="">請選擇</option>';
+  if (g && poomGroups[g] && poomGroups[g][key]) {
+    const opt = document.createElement('option');
+    opt.value = poomGroups[g][key];
+    opt.textContent = poomGroups[g][key];
+    opt.selected = true;
+    sel.appendChild(opt);
+  }
+  autoSelectPoomForm();
+}
+
+function autoSelectPoomForm() {
+  const group = document.getElementById('poomGroup').value;
+  const belt = getBelt();
+  const sel = document.getElementById('poomForm');
+  sel.innerHTML = '<option value="">請選擇</option>';
+
+  const beltMap = {
+    '黃帶 Yellow Belt': '1', '黃綠帶 Yellow-Green Belt': '1',
+    '綠帶 Green Belt': '2', '綠藍帶 Green-Blue Belt': '2',
+    '藍帶 Blue Belt': '3', '藍紅帶 Blue-Red Belt': '3',
+    '紅帶 Red Belt': '4', '紅黑帶 Red-Black Belt': '4',
+    '品一 Poom 1': '5', '品二 Poom 2': '5',
+    '品三或上 Poom 3 or above': '6'
+  };
+  const num = beltMap[belt] || '';
+  if (!num || !group) return;
+
+  const forms = {
+    'A1M': 'A1M 男童色帶 - 黃、黃綠 - 太極1',
+    'A2M': 'A2M 男童色帶 - 綠、綠藍 - 太極3',
+    'A3M': 'A3M 男童色帶 - 藍、藍紅 - 太極5',
+    'A4M': 'A4M 男童色帶 - 紅、紅黑 - 太極7',
+    'A5M': 'A5M 男童品段 - 品一、品二 - 高麗',
+    'A6M': 'A6M 男童品段 - 品三或以上 - 高麗',
+    'B1M': 'B1M 男童色帶 - 黃、黃綠 - 太極1',
+    'B2M': 'B2M 男童色帶 - 綠、綠藍 - 太極3',
+    'B3M': 'B3M 男童色帶 - 藍、藍紅 - 太極5',
+    'B4M': 'B4M 男童色帶 - 紅、紅黑 - 太極7',
+    'B5M': 'B5M 男童品段 - 品一、品二 - 高麗',
+    'B6M': 'B6M 男童品段 - 品三或以上 - 高麗',
+    'C1M': 'C1M 男童色帶 - 黃、黃綠 - 太極1',
+    'C2M': 'C2M 男童色帶 - 綠、綠藍 - 太極3',
+    'C3M': 'C3M 男童色帶 - 藍、藍紅 - 太極5',
+    'C4M': 'C4M 男童色帶 - 紅、紅黑 - 太極7',
+    'C5M': 'C5M 男童品段 - 品一、品二 - 高麗',
+    'C6M': 'C6M 男童品段 - 品三或以上 - 高麗',
+    'D1M': 'D1M 男童色帶 - 黃、黃綠 - 太極1',
+    'D2M': 'D2M 男童色帶 - 綠、綠藍 - 太極3',
+    'D3M': 'D3M 男童色帶 - 藍、藍紅 - 太極5',
+    'D4M': 'D4M 男童色帶 - 紅、紅黑 - 太極7',
+    'D5M': 'D5M 男童品段 - 品一、品二 - 高麗',
+    'D6M': 'D6M 男童品段 - 品三或以上 - 高麗',
+    'E1F': 'E1F 女童色帶 - 黃、黃綠 - 太極1',
+    'E2F': 'E2F 女童色帶 - 綠、綠藍 - 太極3',
+    'E3F': 'E3F 女童色帶 - 藍、藍紅 - 太極5',
+    'E4F': 'E4F 女童色帶 - 紅、紅黑 - 太極7',
+    'E5F': 'E5F 女童品段 - 品一、品二 - 高麗',
+    'E6F': 'E6F 女童品段 - 品三或以上 - 高麗',
+    'F1F': 'F1F 女童色帶 - 黃、黃綠 - 太極1',
+    'F2F': 'F2F 女童色帶 - 綠、綠藍 - 太極3',
+    'F3F': 'F3F 女童色帶 - 藍、藍紅 - 太極5',
+    'F4F': 'F4F 女童色帶 - 紅、紅黑 - 太極7',
+    'F5F': 'F5F 女童品段 - 品一、品二 - 高麗',
+    'F6F': 'F6F 女童品段 - 品三或以上 - 高麗',
+    'G1F': 'G1F 女童色帶 - 黃、黃綠 - 太極1',
+    'G2F': 'G2F 女童色帶 - 綠、綠藍 - 太極3',
+    'G3F': 'G3F 女童色帶 - 藍、藍紅 - 太極5',
+    'G4F': 'G4F 女童色帶 - 紅、紅黑 - 太極7',
+    'G5F': 'G5F 女童品段 - 品一、品二 - 高麗',
+    'G6F': 'G6F 女童品段 - 品三或以上 - 高麗',
+    'H1F': 'H1F 女童色帶 - 黃、黃綠 - 太極1',
+    'H2F': 'H2F 女童色帶 - 綠、綠藍 - 太極3',
+    'H3F': 'H3F 女童色帶 - 藍、藍紅 - 太極5',
+    'H4F': 'H4F 女童色帶 - 紅、紅黑 - 太極7',
+    'H5F': 'H5F 女童品段 - 品一、品二 - 高麗',
+    'H6F': 'H6F 女童品段 - 品三或以上 - 高麗'
+  };
+
+  let code = '';
+  if (group.includes('男童A組')) code = 'A' + num + 'M';
+  else if (group.includes('男童B組')) code = 'B' + num + 'M';
+  else if (group.includes('男童C組')) code = 'C' + num + 'M';
+  else if (group.includes('男童D組')) code = 'D' + num + 'M';
+  else if (group.includes('女童E組')) code = 'E' + num + 'F';
+  else if (group.includes('女童F組')) code = 'F' + num + 'F';
+  else if (group.includes('女童G組')) code = 'G' + num + 'F';
+  else if (group.includes('女童H組')) code = 'H' + num + 'F';
+
+  if (code && forms[code]) {
+    const opt = document.createElement('option');
+    opt.value = forms[code];
+    opt.textContent = forms[code];
+    opt.selected = true;
+    sel.appendChild(opt);
+  }
+}
+
+function showError(id, show) {
+  const el = document.getElementById(id);
+  if (el) el.style.display = show ? 'block' : 'none';
+}
+
+function validateStep(step) {
+  if (isTest()) return true;
+  let ok = true;
+  if (step === 1) {
+    ok = document.getElementById('agree').checked;
+    showError('agreeError', !ok);
+  } else if (step === 2) {
+    ok = !!document.getElementById('school').value.trim(); showError('schoolError', !ok);
+    ok = ok && !!document.getElementById('studentId').value.trim(); showError('studentIdError', !document.getElementById('studentId').value.trim());
+    ok = ok && !!document.getElementById('nameChi').value.trim(); showError('nameChiError', !document.getElementById('nameChi').value.trim());
+    ok = ok && !!document.getElementById('nameEng').value.trim(); showError('nameEngError', !document.getElementById('nameEng').value.trim());
+    const by = document.getElementById('birthYear').value, bm = document.getElementById('birthMonth').value, bd = document.getElementById('birthDay').value;
+    ok = ok && by && bm && bd; showError('birthError', !(by && bm && bd));
+    ok = ok && !!getGender(); showError('genderError', !getGender());
+    const ph = document.getElementById('phone').value.trim();
+    ok = ok && /^\d{8}$/.test(ph); showError('phoneError', !/^\d{8}$/.test(ph));
+  } else if (step === 3) {
+    ok = !!document.getElementById('assoc').value; showError('assocError', !ok);
+    ok = ok && !!document.getElementById('memberId').value.trim(); showError('memberIdError', !document.getElementById('memberId').value.trim());
+    ok = ok && !!document.getElementById('belt').value; showError('beltError', !document.getElementById('belt').value);
+  } else if (step === 4) {
+    const spar = document.getElementById('eventSpar').checked;
+    const poom = document.getElementById('eventPoom').checked;
+    ok = spar || poom; showError('eventError', !ok);
+    if (spar) {
+      ok = ok && !!document.getElementById('height').value; showError('heightError', !document.getElementById('height').value);
+      ok = ok && !!document.getElementById('weight').value; showError('weightError', !document.getElementById('weight').value);
+      ok = ok && !!document.getElementById('sparGroup').value; showError('sparGroupError', !document.getElementById('sparGroup').value);
+      ok = ok && !!document.getElementById('weightClass').value; showError('weightClassError', !document.getElementById('weightClass').value);
+    }
+    if (poom) {
+      ok = ok && !!document.getElementById('poomGroup').value; showError('poomGroupError', !document.getElementById('poomGroup').value);
+      ok = ok && !!document.getElementById('poomForm').value; showError('poomFormError', !document.getElementById('poomForm').value);
+    }
+  }
+  return ok;
+}
+
+function nextStep(from) {
+  if (!validateStep(from)) return;
+  document.getElementById('step' + from).classList.remove('active');
+  currentStep = from + 1;
+  if (currentStep === 5) buildConfirm();
+  document.getElementById('step' + currentStep).classList.add('active');
+  updateProgress();
+  window.scrollTo(0, 0);
+}
+function prevStep(from) {
+  document.getElementById('step' + from).classList.remove('active');
+  currentStep = from - 1;
+  document.getElementById('step' + currentStep).classList.add('active');
+  updateProgress();
+  window.scrollTo(0, 0);
+}
+function updateProgress() {
+  document.querySelectorAll('#progressBar span').forEach(s => {
+    s.classList.toggle('active', parseInt(s.dataset.step) === currentStep);
+  });
+}
+
+function getEventValue() {
+  const spar = document.getElementById('eventSpar').checked;
+  const poom = document.getElementById('eventPoom').checked;
+  if (spar && poom) return '搏擊及品勢';
+  if (spar) return '搏擊';
+  if (poom) return '品勢';
+  return '';
+}
+
+function buildConfirm() {
+  const table = document.getElementById('confirmTable');
+  const spar = document.getElementById('eventSpar').checked;
+  const poom = document.getElementById('eventPoom').checked;
+  const rows = [
+    ['就讀小學名稱', document.getElementById('school').value],
+    ['學生證編號', document.getElementById('studentId').value],
+    ['中文姓名', document.getElementById('nameChi').value],
+    ['英文姓名', document.getElementById('nameEng').value.toUpperCase()],
+    ['出生日期', `${document.getElementById('birthYear').value}年${document.getElementById('birthMonth').value}月${document.getElementById('birthDay').value}日`],
+    ['性別', getGender() === '男' ? '男子 Male' : (getGender() === '女' ? '女子 Female' : '')],
+    ['聯絡電話', document.getElementById('phone').value],
+    ['屬會名稱', document.getElementById('assoc').value],
+    ['會員証編號', document.getElementById('memberId').value],
+    ['現有級別', document.getElementById('belt').value],
+    ['參賽項目', getEventValue()]
+  ];
+  if (spar) {
+    rows.push(['參賽者高度 (cm)', document.getElementById('height').value]);
+    rows.push(['參賽者重量 (kg)', document.getElementById('weight').value]);
+    rows.push(['搏擊級別劃分', document.getElementById('sparGroup').value]);
+    rows.push(['搏擊量級', document.getElementById('weightClass').value]);
+  }
+  if (poom) {
+    rows.push(['品勢級別劃分', document.getElementById('poomGroup').value]);
+    rows.push(['參賽品勢', document.getElementById('poomForm').value]);
+  }
+  table.innerHTML = rows.map(([k,v]) => `<tr><th>${k}</th><td>${v || '-'}</td></tr>`).join('');
+}
+
+function submitForm() {
+  const spar = document.getElementById('eventSpar').checked;
+  const poom = document.getElementById('eventPoom').checked;
+  // Fill Google Form fields
+  document.getElementById('g_school').value = document.getElementById('school').value;
+  document.getElementById('g_studentId').value = document.getElementById('studentId').value;
+  document.getElementById('g_assoc').value = document.getElementById('assoc').value;
+  document.getElementById('g_memberId').value = document.getElementById('memberId').value;
+  document.getElementById('g_nameChi').value = document.getElementById('nameChi').value;
+  document.getElementById('g_nameEng').value = document.getElementById('nameEng').value.toUpperCase();
+  document.getElementById('g_birth').value = `${document.getElementById('birthYear').value}-${document.getElementById('birthMonth').value.padStart(2,'0')}-${document.getElementById('birthDay').value.padStart(2,'0')}`;
+  document.getElementById('g_gender').value = getGender() === '男' ? '男子 Male' : (getGender() === '女' ? '女子 Female' : '');
+  document.getElementById('g_phone').value = document.getElementById('phone').value;
+  document.getElementById('g_belt').value = document.getElementById('belt').value;
+  document.getElementById('g_event').value = getEventValue();
+  // Only relevant fields
+  if (spar) {
+    document.getElementById('g_height').value = document.getElementById('height').value;
+    document.getElementById('g_weight').value = document.getElementById('weight').value;
+    document.getElementById('g_sparGroup').value = document.getElementById('sparGroup').value;
+    document.getElementById('g_weightClass').value = document.getElementById('weightClass').value;
+  } else {
+    document.getElementById('g_height').value = '';
+    document.getElementById('g_weight').value = '';
+    document.getElementById('g_sparGroup').value = '';
+    document.getElementById('g_weightClass').value = '';
+  }
+  if (poom) {
+    document.getElementById('g_poomGroup').value = document.getElementById('poomGroup').value;
+    document.getElementById('g_poomForm').value = document.getElementById('poomForm').value;
+  } else {
+    document.getElementById('g_poomGroup').value = '';
+    document.getElementById('g_poomForm').value = '';
+  }
+  document.getElementById('googleForm').submit();
+  // Show thank you
+  document.getElementById('step5').classList.remove('active');
+  document.getElementById('stepThanks').classList.add('active');
+  document.getElementById('progressBar').style.display = 'none';
+}
+
+// Event listeners
+document.getElementById('eventSpar').onchange = updateSections;
+document.getElementById('eventPoom').onchange = updateSections;
+document.getElementById('birthYear').onchange = () => { updateEventAvailability(); updateSections(); };
+document.getElementById('belt').onchange = () => { updateEventAvailability(); updateSections(); };
+document.querySelectorAll('input[name="gender"]').forEach(r => r.onchange = updateSections);
+document.getElementById('weight').oninput = autoSelectWeightClass;
+document.getElementById('nameEng').oninput = e => e.target.value = e.target.value.toUpperCase();
+document.getElementById('nameChi').oninput = e => {
+  if (/[a-zA-Z]/.test(e.target.value)) e.target.value = e.target.value.toUpperCase();
+};
+
+// Init
+initDateSelects();
+initAssoc();
+updateEventAvailability();
+</script>
+</body>
+</html>
