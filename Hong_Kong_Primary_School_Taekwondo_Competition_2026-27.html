@@ -133,6 +133,17 @@
   .dropdown-list div { padding: 8px 12px; cursor: pointer; }
   .dropdown-list div:hover { background: #e8f0fe; }
   .fee-note { display: none; } /* 不顯示報名費 */
+  .member-row { display: flex; gap: 10px; align-items: center; }
+  .member-row input[type="text"] { flex: 1; }
+  .member-row label.checkbox-inline {
+    display: flex; align-items: center; gap: 6px;
+    white-space: nowrap; font-weight: 500; margin: 0;
+    padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px;
+    cursor: pointer; background: #f8f9fa;
+  }
+  .member-row label.checkbox-inline:has(input:checked) {
+    background: #e8f0fe; border-color: var(--primary); color: var(--primary);
+  }
 </style>
 </head>
 <body>
@@ -232,8 +243,13 @@
       </div>
       <div class="field">
         <label>跆協段證/色帶會員証編號</label>
-        <input type="text" id="memberId">
-        <div class="error" id="memberIdError">請填寫會員証編號</div>
+        <div class="member-row">
+          <input type="text" id="memberId" placeholder="請填寫編號">
+          <label class="checkbox-inline">
+            <input type="checkbox" id="memberNotApplied"> 未申請
+          </label>
+        </div>
+        <div class="error" id="memberIdError">請填寫會員証編號或剔選「未申請」</div>
       </div>
       <div class="field">
         <label>現有級別</label>
@@ -444,7 +460,6 @@ const poomGroups = {
   }
 };
 
-// Weight classes (simplified key mapping - full labels as provided)
 const weightClasses = {
   "男童色帶B組": ["FIN 鰭量級 (28公斤以下)", "FLY 蠅量級 (28公斤以上而不超過30公斤)", "BANTAM 雛量級 (30公斤以上而不超過32公斤)", "FEATHER 羽量級 (32公斤以上而不超過35公斤)", "LIGHT 輕量級 (35公斤以上而不超過38公斤)", "WELTER 沉量級 (38公斤以上而不超過41公斤)", "LIGHT MIDDLE 輕中量級 (41公斤以上而不超過44公斤)", "MIDDLE 中量級 (44公斤以上而不超過47公斤)", "LIGHT HEAVY 輕重量級 (47公斤以上而不超過50公斤)", "HEAVY 重量級 (50公斤以上而不超過58公斤)"],
   "男童色帶C組": ["FIN 鰭量級 (31公斤以下)", "FLY 蠅量級 (31公斤以上而不超過34公斤)", "BANTAM 雛量級 (34公斤以上而不超過37公斤)", "FEATHER 羽量級 (37公斤以上而不超過39公斤)", "LIGHT 輕量級 (39公斤以上而不超過42公斤)", "WELTER 沉量級 (42公斤以上而不超過44公斤)", "LIGHT MIDDLE 輕中量級 (44公斤以上而不超過47公斤)", "MIDDLE 中量級 (47公斤以上而不超過50公斤)", "LIGHT HEAVY 輕重量級 (50公斤以上而不超過54公斤)", "HEAVY 重量級 (54公斤以上而不超過62公斤)"],
@@ -455,6 +470,11 @@ const weightClasses = {
 
 let currentStep = 1;
 const isTest = () => document.getElementById('school').value.trim().toLowerCase() === 'test';
+
+function getMemberIdValue() {
+  if (document.getElementById('memberNotApplied').checked) return '未申請';
+  return document.getElementById('memberId').value.trim();
+}
 
 function initDateSelects() {
   const yearSel = document.getElementById('birthYear');
@@ -526,7 +546,7 @@ function canSelectSpar() {
   const colorBelts = ['綠帶 Green Belt','綠藍帶 Green-Blue Belt','藍帶 Blue Belt','藍紅帶 Blue-Red Belt','紅帶 Red Belt','紅黑帶 Red-Black Belt'];
   return y >= 2012 && y <= 2018 && colorBelts.includes(belt);
 }
-function canSelectPoom() { return true; } // always allowed unless restricted elsewhere
+function canSelectPoom() { return true; }
 
 function updateEventAvailability() {
   const sparOk = canSelectSpar();
@@ -534,7 +554,6 @@ function updateEventAvailability() {
   document.getElementById('lblSpar').classList.toggle('disabled', !sparOk);
   document.getElementById('eventSpar').disabled = !sparOk;
   if (!sparOk) document.getElementById('eventSpar').checked = false;
-  // Poom always available
   document.getElementById('lblPoom').classList.toggle('disabled', !poomOk);
   document.getElementById('eventPoom').disabled = !poomOk;
   updateSections();
@@ -570,7 +589,6 @@ function autoSelectSparGroup() {
 
 function autoSelectWeightClass() {
   const group = document.getElementById('sparGroup').value;
-  const w = parseFloat(document.getElementById('weight').value) || 0;
   const sel = document.getElementById('weightClass');
   sel.innerHTML = '<option value="">請選擇</option>';
   let key = '';
@@ -586,8 +604,6 @@ function autoSelectWeightClass() {
       opt.textContent = wc;
       sel.appendChild(opt);
     });
-    // Auto-select based on weight (simple range matching - can be refined)
-    // For demo, leave manual or implement simple parse
   }
 }
 
@@ -721,7 +737,8 @@ function validateStep(step) {
     ok = ok && /^\d{8}$/.test(ph); showError('phoneError', !/^\d{8}$/.test(ph));
   } else if (step === 3) {
     ok = !!document.getElementById('assoc').value; showError('assocError', !ok);
-    ok = ok && !!document.getElementById('memberId').value.trim(); showError('memberIdError', !document.getElementById('memberId').value.trim());
+    const memberVal = getMemberIdValue();
+    ok = ok && !!memberVal; showError('memberIdError', !memberVal);
     ok = ok && !!document.getElementById('belt').value; showError('beltError', !document.getElementById('belt').value);
   } else if (step === 4) {
     const spar = document.getElementById('eventSpar').checked;
@@ -785,7 +802,7 @@ function buildConfirm() {
     ['性別', getGender() === '男' ? '男子 Male' : (getGender() === '女' ? '女子 Female' : '')],
     ['聯絡電話', document.getElementById('phone').value],
     ['屬會名稱', document.getElementById('assoc').value],
-    ['會員証編號', document.getElementById('memberId').value],
+    ['會員証編號', getMemberIdValue()],
     ['現有級別', document.getElementById('belt').value],
     ['參賽項目', getEventValue()]
   ];
@@ -805,11 +822,10 @@ function buildConfirm() {
 function submitForm() {
   const spar = document.getElementById('eventSpar').checked;
   const poom = document.getElementById('eventPoom').checked;
-  // Fill Google Form fields
   document.getElementById('g_school').value = document.getElementById('school').value;
   document.getElementById('g_studentId').value = document.getElementById('studentId').value;
   document.getElementById('g_assoc').value = document.getElementById('assoc').value;
-  document.getElementById('g_memberId').value = document.getElementById('memberId').value;
+  document.getElementById('g_memberId').value = getMemberIdValue();
   document.getElementById('g_nameChi').value = document.getElementById('nameChi').value;
   document.getElementById('g_nameEng').value = document.getElementById('nameEng').value.toUpperCase();
   document.getElementById('g_birth').value = `${document.getElementById('birthYear').value}-${document.getElementById('birthMonth').value.padStart(2,'0')}-${document.getElementById('birthDay').value.padStart(2,'0')}`;
@@ -817,7 +833,6 @@ function submitForm() {
   document.getElementById('g_phone').value = document.getElementById('phone').value;
   document.getElementById('g_belt').value = document.getElementById('belt').value;
   document.getElementById('g_event').value = getEventValue();
-  // Only relevant fields
   if (spar) {
     document.getElementById('g_height').value = document.getElementById('height').value;
     document.getElementById('g_weight').value = document.getElementById('weight').value;
@@ -837,11 +852,23 @@ function submitForm() {
     document.getElementById('g_poomForm').value = '';
   }
   document.getElementById('googleForm').submit();
-  // Show thank you
   document.getElementById('step5').classList.remove('active');
   document.getElementById('stepThanks').classList.add('active');
   document.getElementById('progressBar').style.display = 'none';
 }
+
+// Member "未申請" toggle
+document.getElementById('memberNotApplied').onchange = function() {
+  const input = document.getElementById('memberId');
+  if (this.checked) {
+    input.value = '';
+    input.disabled = true;
+    input.placeholder = '已選「未申請」';
+  } else {
+    input.disabled = false;
+    input.placeholder = '請填寫編號';
+  }
+};
 
 // Event listeners
 document.getElementById('eventSpar').onchange = updateSections;
