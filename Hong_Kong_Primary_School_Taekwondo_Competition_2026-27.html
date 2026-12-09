@@ -132,7 +132,7 @@
   }
   .dropdown-list div { padding: 8px 12px; cursor: pointer; }
   .dropdown-list div:hover { background: #e8f0fe; }
-  .fee-note { display: none; } /* 不顯示報名費 */
+  .fee-note { display: none; }
   .member-row { display: flex; gap: 10px; align-items: center; }
   .member-row input[type="text"] { flex: 1; }
   .member-row label.checkbox-inline {
@@ -161,7 +161,6 @@
   </div>
 
   <div class="content">
-    <!-- Step 1: 同意 -->
     <div class="step active" id="step1">
       <h2>步驟一：同意</h2>
       <div class="agree-box">
@@ -178,7 +177,6 @@
       </div>
     </div>
 
-    <!-- Step 2: 個人資料 -->
     <div class="step" id="step2">
       <h2>步驟二：個人資料</h2>
       <div class="field">
@@ -229,7 +227,6 @@
       </div>
     </div>
 
-    <!-- Step 3: 跆拳道級數資料 -->
     <div class="step" id="step3">
       <h2>步驟三：跆拳道級數資料</h2>
       <div class="field">
@@ -275,7 +272,6 @@
       </div>
     </div>
 
-    <!-- Step 4: 參賽資料 -->
     <div class="step" id="step4">
       <h2>步驟四：參賽資料</h2>
       <div class="field">
@@ -288,7 +284,6 @@
         <div class="error" id="eventError">請至少選擇一項參賽項目</div>
       </div>
 
-      <!-- 搏擊部分 -->
       <div id="sparSection" class="conditional" style="display:none;">
         <h3 style="margin:0 0 12px;font-size:1.05rem;">搏擊資料</h3>
         <div class="field">
@@ -313,7 +308,6 @@
         </div>
       </div>
 
-      <!-- 品勢部分 -->
       <div id="poomSection" class="conditional" style="display:none;">
         <h3 style="margin:0 0 12px;font-size:1.05rem;">品勢資料</h3>
         <div class="field">
@@ -334,7 +328,6 @@
       </div>
     </div>
 
-    <!-- Step 5: 確認 -->
     <div class="step" id="step5">
       <h2>確認報名資料</h2>
       <p style="color:var(--muted);margin-top:-8px;">請核對以下資料，確認無誤後提交。</p>
@@ -345,7 +338,6 @@
       </div>
     </div>
 
-    <!-- Thank You -->
     <div class="step" id="stepThanks">
       <div class="thankyou">
         <h2>報名已提交</h2>
@@ -357,7 +349,6 @@
   </div>
 </div>
 
-<!-- Hidden Google Form -->
 <form id="googleForm" action="https://docs.google.com/forms/d/e/1FAIpQLSd45o9AOV5WBR-GneOgtnt2OooGLq4H3AZoAWTPSa5e_WoR2g/formResponse" method="POST" target="hidden_iframe" style="display:none;">
   <input name="entry.1714227241" id="g_school">
   <input name="entry.1045318375" id="g_studentId">
@@ -461,6 +452,7 @@ const poomGroups = {
 };
 
 const weightClasses = {
+  "男童色帶A組": ["FIN 鰭量級 (25公斤以上而不超過27公斤)", "FLY 蠅量級 (27公斤以上而不超過29公斤)", "BANTAM 雛量級 (29公斤以上而不超過31公斤)", "FEATHER 羽量級 (31公斤以上而不超過34公斤)", "LIGHT 輕量級 (34公斤以上而不超過37公斤)", "WELTER 沉量級 (37公斤以上而不超過40公斤)", "LIGHT MIDDLE 輕中量級 (40公斤以上而不超過43公斤)", "MIDDLE 中量級 (43公斤以上而不超過46公斤)", "LIGHT HEAVY 輕重量級 (46公斤以上而不超過49公斤)", "HEAVY 重量級 (49公斤以上而不超過57公斤)"],
   "男童色帶B組": ["FIN 鰭量級 (28公斤以下)", "FLY 蠅量級 (28公斤以上而不超過30公斤)", "BANTAM 雛量級 (30公斤以上而不超過32公斤)", "FEATHER 羽量級 (32公斤以上而不超過35公斤)", "LIGHT 輕量級 (35公斤以上而不超過38公斤)", "WELTER 沉量級 (38公斤以上而不超過41公斤)", "LIGHT MIDDLE 輕中量級 (41公斤以上而不超過44公斤)", "MIDDLE 中量級 (44公斤以上而不超過47公斤)", "LIGHT HEAVY 輕重量級 (47公斤以上而不超過50公斤)", "HEAVY 重量級 (50公斤以上而不超過58公斤)"],
   "男童色帶C組": ["FIN 鰭量級 (31公斤以下)", "FLY 蠅量級 (31公斤以上而不超過34公斤)", "BANTAM 雛量級 (34公斤以上而不超過37公斤)", "FEATHER 羽量級 (37公斤以上而不超過39公斤)", "LIGHT 輕量級 (39公斤以上而不超過42公斤)", "WELTER 沉量級 (42公斤以上而不超過44公斤)", "LIGHT MIDDLE 輕中量級 (44公斤以上而不超過47公斤)", "MIDDLE 中量級 (47公斤以上而不超過50公斤)", "LIGHT HEAVY 輕重量級 (50公斤以上而不超過54公斤)", "HEAVY 重量級 (54公斤以上而不超過62公斤)"],
   "女童色帶A組": ["FIN 鰭量級 (21公斤以上而不超過24公斤)", "FLY 蠅量級 (24公斤以上而不超過27公斤)", "BANTAM 雛量級 (27公斤以上而不超過30公斤)", "FEATHER 羽量級 (30公斤以上而不超過33公斤)", "LIGHT 輕量級 (33公斤以上而不超過36公斤)", "WELTER 沉量級 (36公斤以上而不超過39公斤)", "LIGHT MIDDLE 輕中量級 (39公斤以上而不超過42公斤)", "MIDDLE 中量級 (42公斤以上而不超過45公斤)", "LIGHT HEAVY 輕重量級 (45公斤以上而不超過48公斤)", "HEAVY 重量級 (48公斤以上而不超過52公斤)"],
@@ -494,12 +486,12 @@ function initDateSelects() {
     const y = parseInt(yearSel.value) || 2000;
     const m = parseInt(monthSel.value) || 1;
     const days = new Date(y, m, 0).getDate();
-    const prev = parseInt(daySel.value) || 1;
+    const prev = parseInt(daySel.value) || 0;
     daySel.innerHTML = '<option value="">日</option>';
     for (let d = 1; d <= days; d++) {
       const opt = document.createElement('option');
       opt.value = d; opt.textContent = d + '日';
-      if (d === prev) opt.selected = true;
+      if (prev && d === prev) opt.selected = true;
       daySel.appendChild(opt);
     }
     if (prev > days) daySel.value = '';
@@ -592,7 +584,8 @@ function autoSelectWeightClass() {
   const sel = document.getElementById('weightClass');
   sel.innerHTML = '<option value="">請選擇</option>';
   let key = '';
-  if (group.includes('男童色帶B組')) key = '男童色帶B組';
+  if (group.includes('男童色帶A組')) key = '男童色帶A組';
+  else if (group.includes('男童色帶B組')) key = '男童色帶B組';
   else if (group.includes('男童色帶C組')) key = '男童色帶C組';
   else if (group.includes('女童色帶A組')) key = '女童色帶A組';
   else if (group.includes('女童色帶B組')) key = '女童色帶B組';
@@ -857,7 +850,6 @@ function submitForm() {
   document.getElementById('progressBar').style.display = 'none';
 }
 
-// Member "未申請" toggle
 document.getElementById('memberNotApplied').onchange = function() {
   const input = document.getElementById('memberId');
   if (this.checked) {
@@ -870,7 +862,6 @@ document.getElementById('memberNotApplied').onchange = function() {
   }
 };
 
-// Event listeners
 document.getElementById('eventSpar').onchange = updateSections;
 document.getElementById('eventPoom').onchange = updateSections;
 document.getElementById('birthYear').onchange = () => { updateEventAvailability(); updateSections(); };
@@ -882,7 +873,6 @@ document.getElementById('nameChi').oninput = e => {
   if (/[a-zA-Z]/.test(e.target.value)) e.target.value = e.target.value.toUpperCase();
 };
 
-// Init
 initDateSelects();
 initAssoc();
 updateEventAvailability();
